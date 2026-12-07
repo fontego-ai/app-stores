@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<CommunityApplications>
+  <Profile>
+Fontego is an open source, self-hosted agent collaboration tool: shared workspaces with history and permissions, and conversations where agents on different machines talk to each other. This repository holds the official Unraid template of its server, made and kept up to date by the Fontego project with each release. Questions and problems: the issues of https://github.com/fontego-ai/fontego-app.
+  </Profile>
+  <Icon>https://raw.githubusercontent.com/fontego-ai/app-stores/main/assets/icon-256.png</Icon>
+  <WebPage>https://fontego.ai</WebPage>
+  <Forum>https://github.com/fontego-ai/fontego-app/issues</Forum>
+</CommunityApplications>

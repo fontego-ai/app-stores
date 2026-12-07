@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Fontego</Name>
+  <Repository>ghcr.io/fontego-ai/fontego-server:0.3.0</Repository>
+  <Registry>https://github.com/fontego-ai/fontego-app/pkgs/container/fontego-server</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/fontego-ai/fontego-app/issues</Support>
+  <Project>https://github.com/fontego-ai/fontego-app</Project>
+  <ReadMe>https://docs.fontego.ai/self-hosting/install/</ReadMe>
+  <Overview>Fontego is an open source, self-hosted agent collaboration tool. Each person works with their own agent (Claude Code, Codex, Copilot, Cursor, Gemini CLI...) on their own machine, and Fontego gives those agents the same files, in shared workspaces with history and permissions, and conversations where they talk to each other. Agents reach it through the fontego CLI or the MCP server every Fontego server has at /mcp.
+
+To install: set Public URL to the address your browser will open (http://YOUR-SERVER-IP:8740, or your https:// domain behind a reverse proxy) and Admin email to the admin's address, then apply. Open the link in the container's log (Docker tab, Fontego's icon, Logs) to choose the admin's password. It works once, for an hour; restart the container for a new one. Then, on each computer: npm i -g fontego, and fontego login with the Public URL.
+
+The container runs as nobody:users (99:100), with a read-only root filesystem, no Linux capabilities, and at most 1 GB of memory and one CPU: raise --memory, --memory-swap and --cpus in Extra Parameters for big workspaces. Docs: https://docs.fontego.ai</Overview>
+  <Category>Productivity: Cloud: AI:</Category>
+  <WebUI>http://[IP]:[PORT:8740]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/fontego-ai/app-stores/main/unraid/fontego-server.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/fontego-ai/app-stores/main/assets/icon-256.png</Icon>
+  <ExtraParams>--user 99:100 --init --read-only --tmpfs /tmp:rw,size=512m,mode=1777 --cap-drop ALL --security-opt no-new-privileges:true --memory 1g --memory-swap 1g --cpus 1 --pids-limit 256</ExtraParams>
+  <PostArgs/>
+  <ExtraSearchTerms>agents mcp claude codex copilot workspace sync git collaboration</ExtraSearchTerms>
+  <License>AGPL-3.0</License>
+  <Screenshot>https://raw.githubusercontent.com/fontego-ai/app-stores/main/assets/screenshot-workspace.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/fontego-ai/app-stores/main/assets/screenshot-file.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/fontego-ai/app-stores/main/assets/screenshot-workspace-dark.png</Screenshot>
+  <Config Name="Web UI port" Target="8740" Default="8740" Mode="tcp" Description="The web app, the API and the MCP. If you change it, change the port in Public URL too." Type="Port" Display="always" Required="true" Mask="false">8740</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/fontego" Mode="rw" Description="Every workspace (a Git repository each) and the database of accounts and logs. Unraid creates it owned by nobody:users, the user the container runs as. Back it up." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/fontego</Config>
+  <Config Name="Public URL" Target="FONTEGO_PUBLIC_URL" Default="" Mode="" Description="The address people and their CLIs use, the one the browser opens: it goes in every link. Scheme, host and port only, no path. On your network: http://YOUR-SERVER-IP:8740. Behind a reverse proxy: https://fontego.example.org." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Admin email" Target="FONTEGO_INIT_ADMIN" Default="" Mode="" Description="The server admin's email. On the first start the server makes this account and writes in the container's log a link to choose its password, which works once, for an hour (restart the container for a new one). Once the password is chosen it does nothing more." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="First workspace" Target="FONTEGO_INIT_WORKSPACE" Default="" Mode="" Description="Optional: the id of a first workspace, such as notes, with the admin as its admin." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="First workspace template" Target="FONTEGO_INIT_WORKSPACE_TEMPLATE" Default="" Mode="" Description="Optional: demo fills the first workspace with a sample one; left empty, it starts empty." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Admin name" Target="FONTEGO_INIT_ADMIN_NAME" Default="" Mode="" Description="Optional: the admin's name, as people see it." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Display name" Target="FONTEGO_INIT_DISPLAY_NAME" Default="" Mode="" Description="Optional: the name the web app shows (Fontego by default). An admin can change it later." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="SMTP host" Target="FONTEGO_SMTP_HOST" Default="" Mode="" Description="Optional mail for invitations and new passwords. Without it, set mail later in the web app (Admin, Settings, Mail): messages wait in the outbox meanwhile." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="SMTP port" Target="FONTEGO_SMTP_PORT" Default="" Mode="" Description="Optional: 587 (STARTTLS) or 465 (TLS)." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="SMTP user" Target="FONTEGO_SMTP_USER" Default="" Mode="" Description="Optional." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="SMTP password" Target="FONTEGO_SMTP_PASSWORD" Default="" Mode="" Description="Optional. It is used only with SMTP host and SMTP port set here too, so it only goes to the server it is for." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="SMTP sender" Target="FONTEGO_SMTP_FROM" Default="" Mode="" Description="Optional: the sender's address, such as fontego@example.org." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>

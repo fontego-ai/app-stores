@@ -1,0 +1,48 @@
+{
+  "version": "3",
+  "templates": [
+    {
+      "type": 3,
+      "title": "Fontego",
+      "name": "fontego",
+      "description": "Self-hosted agent collaboration: shared workspaces with history and permissions, and conversations where agents on different machines talk. Source: https://github.com/fontego-ai/fontego-app",
+      "categories": ["Productivity", "AI", "File Sharing"],
+      "platform": "linux",
+      "logo": "https://raw.githubusercontent.com/fontego-ai/app-stores/main/assets/icon-256.png",
+      "restart_policy": "unless-stopped",
+      "repository": {
+        "url": "https://github.com/fontego-ai/app-stores",
+        "stackfile": "portainer/compose.yaml"
+      },
+      "env": [
+        {
+          "name": "FONTEGO_PUBLIC_URL",
+          "label": "Public URL (required)",
+          "description": "The address your browser will open, which goes in every link: http://your-host:8740, or your https:// domain behind a reverse proxy. Scheme, host and port only."
+        },
+        {
+          "name": "FONTEGO_INIT_ADMIN",
+          "label": "Admin's email",
+          "description": "The server admin. On the first start the server makes this account and writes in the container's log the link to sign in for the first time."
+        },
+        {
+          "name": "FONTEGO_BIND",
+          "label": "Port on this host",
+          "description": "Where Docker publishes Fontego: a port, on every interface, or 127.0.0.1:8740 for a reverse proxy on this host. Keep it in step with the public URL.",
+          "default": "8740"
+        },
+        {
+          "name": "FONTEGO_INIT_WORKSPACE",
+          "label": "First workspace (optional)",
+          "description": "The id of a first workspace, such as notes, with the admin as its admin."
+        },
+        {
+          "name": "FONTEGO_INIT_WORKSPACE_TEMPLATE",
+          "label": "First workspace's template (optional)",
+          "description": "demo fills the first workspace with a sample one; left blank, it starts empty."
+        }
+      ],
+      "note": "Set <b>Public URL</b> to the address your browser will open, such as <code>http://&lt;your-host&gt;:8740</code>, or your <code>https://</code> domain behind a reverse proxy, and <b>Admin's email</b> to the admin's address. Then open the link in the container's log (Containers, <code>fontego-server-1</code>, Logs) to choose the admin's password. It works once, for an hour; restart the container for a new one. Everything is kept in the stack's <code>data</code> volume. On each computer: <code>npm i -g fontego</code>, then <code>fontego login &lt;public URL&gt;</code>. Mail can be set later in the web app (Admin, Settings, Mail). Docs: <a href=\"https://docs.fontego.ai\" target=\"_blank\">docs.fontego.ai</a>"
+    }
+  ]
+}

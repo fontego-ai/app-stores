@@ -1,0 +1,43 @@
+# Fontego for Portainer: the stack portainer-template.json (next to this file) deploys from App Templates. It is the
+# official compose.yaml (https://github.com/fontego-ai/fontego-app/blob/main/compose.yaml) with one version of the image
+# and the port open on the host. The form's fields fill the ${VARIABLES} below; the stack's environment variables in
+# Portainer change them later (the FONTEGO_SMTP_* ones too, for mail).
+services:
+  server:
+    image: ghcr.io/fontego-ai/fontego-server:0.3.0
+    restart: unless-stopped
+    # Locked down: it writes only to /data and /tmp, holds no Linux capabilities, can't gain privileges, and has a
+    # ceiling of memory, CPU and processes. Raise FONTEGO_MEMORY and FONTEGO_CPUS for big workspaces.
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    init: true
+    mem_limit: ${FONTEGO_MEMORY:-1g}
+    memswap_limit: ${FONTEGO_MEMORY:-1g}
+    cpus: ${FONTEGO_CPUS:-1.0}
+    pids_limit: 256
+    ports:
+      # A port alone opens it on every interface of the host; 127.0.0.1:8740 keeps it for a reverse proxy there.
+      - "${FONTEGO_BIND:-8740}:8740"
+    volumes:
+      - data:/data
+    environment:
+      FONTEGO_PUBLIC_URL: ${FONTEGO_PUBLIC_URL:?Set the public URL, the address your browser opens, such as http://your-host:8740}
+      # Where the port is published, for fontego-server doctor
+      FONTEGO_BIND: ${FONTEGO_BIND:-8740}
+      # The first run: the admin, and the link to choose their password in the container's log
+      FONTEGO_INIT_ADMIN: ${FONTEGO_INIT_ADMIN:-}
+      FONTEGO_INIT_WORKSPACE: ${FONTEGO_INIT_WORKSPACE:-}
+      FONTEGO_INIT_WORKSPACE_TEMPLATE: ${FONTEGO_INIT_WORKSPACE_TEMPLATE:-}
+      # Mail, optional: here, or later in the web app (Admin › Settings › Mail). A password set here goes only to the
+      # host and port set here too.
+      FONTEGO_SMTP_HOST: ${FONTEGO_SMTP_HOST:-}
+      FONTEGO_SMTP_PORT: ${FONTEGO_SMTP_PORT:-}
+      FONTEGO_SMTP_USER: ${FONTEGO_SMTP_USER:-}
+      FONTEGO_SMTP_PASSWORD: ${FONTEGO_SMTP_PASSWORD:-}
+      FONTEGO_SMTP_FROM: ${FONTEGO_SMTP_FROM:-}
+volumes:
+  data:
