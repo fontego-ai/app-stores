@@ -1,0 +1,65 @@
+# Each push and pull request: the templates check (scripts/check.py), Compose reads the stores' compose files, and the
+# Portainer stack (the official compose.yaml, with one version) installs from empty to a synced workspace with the
+# published CLI. The Update workflow runs the same before it pushes a new version.
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  templates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install pyyaml
+      - name: The templates
+        run: python3 scripts/check.py
+      - name: Compose reads each store's compose file
+        env:
+          # What each store fills in
+          FONTEGO_PUBLIC_URL: http://localhost:8740
+          APP_DATA_DIR: /tmp/app-data
+          DEVICE_DOMAIN_NAME: umbrel.local
+          APP_PROTOCOL: http
+          APP_HOST: localhost
+          APP_PORT: "8740"
+          FONTEGO_INIT_ADMIN: admin@example.org
+        run: |
+          docker compose -f portainer/compose.yaml config -q
+          # umbrelOS adds the image of its app_proxy
+          printf 'services:\n  app_proxy:\n    image: getumbrel/app-proxy\n' > "$RUNNER_TEMP/umbrel.yml"
+          docker compose -f fontego-server/docker-compose.yml -f "$RUNNER_TEMP/umbrel.yml" config -q
+          docker compose -f apps/fontego/docker-compose.yml config -q
+
+  install:
+    name: install, end to end
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Start the Portainer stack, as Portainer does
+        env:
+          FONTEGO_PUBLIC_URL: http://127.0.0.1:8740
+          FONTEGO_INIT_ADMIN: admin@example.org
+          FONTEGO_INIT_WORKSPACE: notes
+          FONTEGO_INIT_WORKSPACE_TEMPLATE: demo
+        run: docker compose -f portainer/compose.yaml -p fontego up -d --wait
+      - name: Install the CLI
+        run: curl -fsSL https://fontego.ai/install.sh | sh
+      - name: From the empty server to a synced workspace
+        run: >-
+          python3 -I scripts/verify-install.py --url http://127.0.0.1:8740 --cli "$HOME/.local/bin/fontego"
+          --logs "docker compose -f portainer/compose.yaml -p fontego logs server"
+      - if: failure()
+        run: docker compose -f portainer/compose.yaml -p fontego logs

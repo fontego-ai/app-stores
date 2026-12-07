@@ -1,0 +1,105 @@
+# Every six hours, and when run by hand (on each release of the server, fontego-app's AGENTS.md "Releasing"): if
+# fontego-app has a newer release and its image is on GHCR, every template here moves to it (scripts/bump.py), passes
+# the same checks as a push and the install from empty to a synced workspace, and goes to main. The stores that read
+# this repository (Unraid, Portainer, Umbrel, Runtipi) take it from there. For the ones that keep their own copy, an
+# issue lists the files to send them (the organization doesn't let workflows open pull requests elsewhere).
+#
+# GitHub pauses a schedule after 60 days without activity in the repository: running it by hand on each release, as
+# the release steps say, keeps it going.
+name: Update
+
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "A version (such as 0.4.0); empty: fontego-app's latest release"
+        required: false
+
+concurrency: update
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install pyyaml
+      - id: version
+        name: Is there a newer one, with its image published?
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WANTED: ${{ inputs.version }}
+        run: |
+          version="${WANTED:-$(gh api repos/fontego-ai/fontego-app/releases/latest --jq .tag_name)}"
+          version="${version#v}"
+          current="$(python3 scripts/bump.py --current)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$version" = "$current" ]; then
+            echo "The templates are on $current already."
+          elif ! docker buildx imagetools inspect "ghcr.io/fontego-ai/fontego-server:$version" > /dev/null 2>&1; then
+            echo "fontego-app $version is out, but its image isn't on GHCR yet: next time."
+          else
+            echo "From $current to $version."
+            echo "from=$current" >> "$GITHUB_OUTPUT"
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.version.outputs.go == 'true'
+        name: Every template on it
+        run: python3 scripts/bump.py "${{ steps.version.outputs.version }}"
+      - if: steps.version.outputs.go == 'true'
+        name: The templates check
+        env:
+          FONTEGO_PUBLIC_URL: http://localhost:8740
+          APP_DATA_DIR: /tmp/app-data
+          DEVICE_DOMAIN_NAME: umbrel.local
+          APP_PROTOCOL: http
+          APP_HOST: localhost
+          APP_PORT: "8740"
+          FONTEGO_INIT_ADMIN: admin@example.org
+        run: |
+          python3 scripts/check.py
+          docker compose -f portainer/compose.yaml config -q
+          printf 'services:\n  app_proxy:\n    image: getumbrel/app-proxy\n' > "$RUNNER_TEMP/umbrel.yml"
+          docker compose -f fontego-server/docker-compose.yml -f "$RUNNER_TEMP/umbrel.yml" config -q
+          docker compose -f apps/fontego/docker-compose.yml config -q
+      - if: steps.version.outputs.go == 'true'
+        name: It installs, from empty to a synced workspace
+        env:
+          FONTEGO_PUBLIC_URL: http://127.0.0.1:8740
+          FONTEGO_INIT_ADMIN: admin@example.org
+          FONTEGO_INIT_WORKSPACE: notes
+          FONTEGO_INIT_WORKSPACE_TEMPLATE: demo
+        run: |
+          docker compose -f portainer/compose.yaml -p fontego up -d --wait
+          curl -fsSL https://fontego.ai/install.sh | sh
+          python3 -I scripts/verify-install.py --url http://127.0.0.1:8740 --cli "$HOME/.local/bin/fontego" \
+            --logs "docker compose -f portainer/compose.yaml -p fontego logs server"
+          docker compose -f portainer/compose.yaml -p fontego down -v
+      - if: steps.version.outputs.go == 'true'
+        name: To main, and the issue for the stores with their own copy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          FROM: ${{ steps.version.outputs.from }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "Fontego $VERSION in every store"
+          git push origin HEAD:main
+          files="$(git diff --name-only HEAD~1 -- upstream/ | sed 's/^/- `/; s/$/`/')"
+          gh issue create --title "Fontego $VERSION: send it to the stores that keep their own copy" --body "The templates here went from $FROM to $VERSION ($(git rev-parse --short HEAD)); Unraid, Portainer, Umbrel and Runtipi read them from this repository, so they have it already.
+
+          The stores that keep their own copy need a pull request with these files (README, \"Stores with their own copy\", says where each one goes):
+
+          $files
+
+          TrueNAS's Renovate opens its own update within a day: there, nothing to send. Close this issue when each pull request is open."
