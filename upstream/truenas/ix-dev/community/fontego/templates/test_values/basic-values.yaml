@@ -8,15 +8,6 @@ TZ: Etc/UTC
 fontego:
   public_url: http://localhost:8080
   admin_email: admin@example.com
-  workspace: ""
-  workspace_template: ""
-  smtp:
-    enabled: false
-    host: ""
-    port: 587
-    user: ""
-    password: ""
-    from: ""
   additional_envs: []
 
 run_as:

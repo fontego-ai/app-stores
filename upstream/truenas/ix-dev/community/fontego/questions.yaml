@@ -36,11 +36,9 @@ questions:
             Only the scheme, the host and the port, without a path. It goes in every link Fontego sends
             and in the sign-in of the CLI.
           schema:
-            type: string
+            type: uri
             default: ""
             required: true
-            valid_chars: "^https?://[^/?#@\\s]+/?$"
-            valid_chars_error: Only the scheme, the host and the port, like http://truenas.local:30656, with no path.
         - variable: admin_email
           label: Admin Email
           description: |
@@ -52,80 +50,6 @@ questions:
             type: string
             default: ""
             required: true
-            valid_chars: "^[^@\\s]+@[^@\\s]+$"
-            valid_chars_error: Must be an email address.
-        - variable: workspace
-          label: First Workspace (Optional)
-          description: |
-            The id of a first workspace, such as notes, created with the admin as its admin.</br>
-            Leave empty to create workspaces later in the web UI.
-          schema:
-            type: string
-            default: ""
-            valid_chars: "^[a-z0-9][a-z0-9-]{0,62}$|^$"
-            valid_chars_error: Lowercase letters, digits and dashes, starting with a letter or digit.
-        - variable: workspace_template
-          label: First Workspace Content
-          schema:
-            type: string
-            show_if: [["workspace", "!=", ""]]
-            default: ""
-            enum:
-              - value: ""
-                description: Empty
-              - value: demo
-                description: Sample files (the demo template)
-        - variable: smtp
-          label: Mail (SMTP)
-          description: |
-            Mail for invitations and password links.
-            It can also be set later in the web UI, under Admin, Settings, Mail.
-          schema:
-            type: dict
-            attrs:
-              - variable: enabled
-                label: Enabled
-                schema:
-                  type: boolean
-                  default: false
-              - variable: host
-                label: SMTP Host
-                schema:
-                  type: string
-                  show_if: [["enabled", "=", true]]
-                  default: ""
-                  required: true
-              - variable: port
-                label: SMTP Port
-                description: TLS from the start on port 465; on other ports, STARTTLS when the server offers it.
-                schema:
-                  type: int
-                  show_if: [["enabled", "=", true]]
-                  default: 587
-                  min: 1
-                  max: 65535
-                  required: true
-              - variable: user
-                label: SMTP User (Optional)
-                schema:
-                  type: string
-                  show_if: [["enabled", "=", true]]
-                  default: ""
-              - variable: password
-                label: SMTP Password (Optional)
-                schema:
-                  type: string
-                  show_if: [["enabled", "=", true]]
-                  default: ""
-                  private: true
-              - variable: from
-                label: Sender
-                description: An address, or "Name <address>".
-                schema:
-                  type: string
-                  show_if: [["enabled", "=", true]]
-                  default: ""
-                  required: true
         - variable: additional_envs
           label: Additional Environment Variables
           description: Every other setting is documented at https://docs.fontego.ai/self-hosting/configuration/
@@ -401,18 +325,6 @@ questions:
                         type: hostpath
                         show_if: [["acl_enable", "=", false]]
                         required: true
-                    - variable: auto_permissions
-                      label: Automatic Permissions
-                      description: |
-                        Automatically set permissions for the host path.
-                        Enabling this, will check the top level directory,</br>
-                        If it finds incorrect permissions, it will `chown` the
-                        host path to the user and group required for the
-                        Fontego container.
-                      schema:
-                        type: boolean
-                        default: false
-                        show_if: [["acl_enable", "=", false]]
         - variable: additional_storage
           label: Additional Storage
           schema:
