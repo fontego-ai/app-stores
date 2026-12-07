@@ -14,17 +14,18 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
-    pids_limit: 256
     deploy:
       resources:
         limits:
           memory: 1g
+          pids: 256
     volumes:
       - ${APP_DATA_DIR}/data:/data
     environment:
       # The address people's browsers and CLIs open (Runtipi's IP and port, its local domain, or the exposed domain):
-      # it goes in every link the server sends and in the CLI's sign-in.
-      - FONTEGO_PUBLIC_URL=${APP_PROTOCOL}://${APP_DOMAIN}
+      # it goes in every link the server sends and in the CLI's sign-in. Runtipi 4.12 leaves APP_DOMAIN out when the
+      # install doesn't name a port (its API, not its web form), hence the fallback to the IP and port.
+      - FONTEGO_PUBLIC_URL=${APP_PROTOCOL}://${APP_DOMAIN:-${APP_HOST}:${APP_PORT}}
       # The first run, without a terminal: while nobody has chosen a password, each start makes this address the
       # server's admin and prints a link to choose the password in the app's logs. Once it is chosen, it does nothing.
       - FONTEGO_INIT_ADMIN=${FONTEGO_INIT_ADMIN}
