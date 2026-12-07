@@ -1,0 +1,35 @@
+services:
+  fontego:
+    image: ghcr.io/fontego-ai/fontego-server:0.3.0
+    # The image's own user (bun). Runtipi makes the app's data folder writable for it.
+    user: "1000:1000"
+    restart: unless-stopped
+    init: true
+    # Locked down, as in Fontego's own compose.yaml: it writes only to /data and /tmp, holds no Linux capabilities and
+    # can't gain privileges. The image has its own health check (GET /v1/health).
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    environment:
+      # The address people's browsers and CLIs open (Runtipi's IP and port, its local domain, or the exposed domain):
+      # it goes in every link the server sends and in the CLI's sign-in.
+      - FONTEGO_PUBLIC_URL=${APP_PROTOCOL}://${APP_DOMAIN}
+      # The first run, without a terminal: while nobody has chosen a password, each start makes this address the
+      # server's admin and prints a link to choose the password in the app's logs. Once it is chosen, it does nothing.
+      - FONTEGO_INIT_ADMIN=${FONTEGO_INIT_ADMIN}
+    x-runtipi:
+      is_main: true
+      internal_port: 8740
+x-runtipi:
+  schema_version: 2
