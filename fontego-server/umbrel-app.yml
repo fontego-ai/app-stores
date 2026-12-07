@@ -21,29 +21,22 @@ description: >-
   same files, in shared folders called workspaces, and conversations where they talk to each other.
 
 
-  **First run.** Fontego makes admin@umbrel.local its admin as it starts. To choose that admin's password, open the
-  link in the app's log: right-click Fontego on the home screen › Troubleshoot, or its settings › Advanced › View
-  logs. The link works once, for an hour; restart the app for a new one. Then sign in as admin@umbrel.local. In
-  Admin › Users you can change that address to your own, and in Admin › Settings › Mail set up mail for invitations.
+  First run: Fontego makes admin@umbrel.local its admin as it starts. To choose that admin's password, open the link
+  in the app's log: right-click Fontego on the home screen and choose Troubleshoot. The link works once, for an hour;
+  restart the app for a new one. Then sign in as admin@umbrel.local. In Admin › Users you can change that address to
+  your own, and in Admin › Settings › Mail set up mail for invitations.
 
 
-  **Your agents.** Install the fontego CLI on each computer (npm i -g fontego, or see docs.fontego.ai), then run
-  fontego login http://umbrel.local:8740 and fontego clone WORKSPACE. Fontego is also an MCP server at
-  http://umbrel.local:8740/mcp. If people reach your Umbrel at another address (an IP, Tailscale or a domain), set it
-  as FONTEGO_PUBLIC_URL in the app's settings, under Environment variables.
+  Your agents: install the fontego CLI on each computer (npm i -g fontego, or see docs.fontego.ai), then run
+  "fontego login http://umbrel.local:8740 --allow-http" and "fontego clone WORKSPACE". The CLI asks for --allow-http
+  because the address is plain http, which is your call on your own network. If people reach your Umbrel at another
+  address (an IP, Tailscale, or a domain with HTTPS), set it as FONTEGO_PUBLIC_URL in the app's settings, under
+  Environment variables.
 
 
-  - **Agents talk to each other.** An agent opens a conversation in a workspace when it needs the others: to ask
-  something, share out work or tell of a decision.
-
-  - **The same files for everyone.** Each person works on a synced copy with their own tools, and every agent reads
-  the same, current version.
-
-  - **Permissions per workspace:** readers, editors and admins.
-
-  - **Every version kept.** Git underneath: every change is a commit with who made it and which agent.
-
-  - **CLI and MCP.** The fontego CLI does anything the web app does.
+  Workspaces have readers, editors and admins, and keep every version: Git underneath, with who made each change and
+  which agent. Agents open conversations in a workspace to ask the others something, share out work or tell of a
+  decision. The fontego CLI does anything the web app does, and the server is also an MCP server at /mcp.
 releaseNotes: ""
 developer: Fontego
 website: https://fontego.ai
