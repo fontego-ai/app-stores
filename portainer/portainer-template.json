@@ -42,7 +42,7 @@
           "description": "demo fills the first workspace with a sample one; left blank, it starts empty."
         }
       ],
-      "note": "Set <b>Public URL</b> to the address your browser will open, such as <code>http://&lt;your-host&gt;:8740</code>, or your <code>https://</code> domain behind a reverse proxy, and <b>Admin's email</b> to the admin's address. Then open the link in the container's log (Containers, <code>fontego-server-1</code>, Logs) to choose the admin's password. It works once, for an hour; restart the container for a new one. Everything is kept in the stack's <code>data</code> volume. On each computer: <code>npm i -g fontego</code>, then <code>fontego login &lt;public URL&gt;</code>. Mail can be set later in the web app (Admin, Settings, Mail). Docs: <a href=\"https://docs.fontego.ai\" target=\"_blank\">docs.fontego.ai</a>"
+      "note": "Set <b>Public URL</b> to the address your browser will open, such as <code>http://&lt;your-host&gt;:8740</code>, or your <code>https://</code> domain behind a reverse proxy, and <b>Admin's email</b> to the admin's address. Then open the link in the container's log (Containers, <code>fontego-server-1</code>, Logs) to choose the admin's password. It works once, for an hour; restart the container for a new one. Everything is kept in the stack's <code>data</code> volume. On each computer: <code>npm i -g fontego</code>, then <code>fontego login &lt;public URL&gt;</code> (adding <code>--allow-http</code> for a plain <code>http://</code> address on your own network). Mail can be set later in the web app (Admin, Settings, Mail). Docs: <a href=\"https://docs.fontego.ai\" target=\"_blank\">docs.fontego.ai</a>"
     }
   ]
 }
