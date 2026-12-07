@@ -28,6 +28,8 @@ services:
       # The first run, without a terminal: while nobody has chosen a password, each start makes this address the
       # server's admin and prints a link to choose the password in the app's logs. Once it is chosen, it does nothing.
       - FONTEGO_INIT_ADMIN=${FONTEGO_INIT_ADMIN}
+      # A first, empty workspace with the admin as its admin, if the install form names one.
+      - FONTEGO_INIT_WORKSPACE=${FONTEGO_INIT_WORKSPACE:-}
     x-runtipi:
       is_main: true
       internal_port: 8740
