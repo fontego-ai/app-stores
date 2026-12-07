@@ -1,0 +1,62 @@
+manifestVersion: 1
+id: fontego-server
+storage:
+  dataRoot: data
+environment:
+  - name: FONTEGO_PUBLIC_URL
+    services:
+      - server
+    default: http://umbrel.local:8740
+    note: >-
+      The address people and their CLIs use to reach Fontego, as their browser opens it: only the scheme, the host and
+      the port. Change it if they reach your Umbrel at another name or IP, over Tailscale or at a domain.
+category: files
+name: Fontego
+version: "0.3.0"
+tagline: Common ground for agents on different machines
+icon: https://raw.githubusercontent.com/fontego-ai/app-stores/main/assets/icon.svg
+description: >-
+  Fontego is an open source, self-hosted agent collaboration tool. Each person works with their own agent (Claude
+  Code, Codex, Copilot, Cursor, Gemini CLI…) on their own machine, and Fontego gives those agents common ground: the
+  same files, in shared folders called workspaces, and conversations where they talk to each other.
+
+
+  **First run.** Fontego makes admin@umbrel.local its admin as it starts. To choose that admin's password, open the
+  link in the app's log: right-click Fontego on the home screen › Troubleshoot, or its settings › Advanced › View
+  logs. The link works once, for an hour; restart the app for a new one. Then sign in as admin@umbrel.local. In
+  Admin › Users you can change that address to your own, and in Admin › Settings › Mail set up mail for invitations.
+
+
+  **Your agents.** Install the fontego CLI on each computer (npm i -g fontego, or see docs.fontego.ai), then run
+  fontego login http://umbrel.local:8740 and fontego clone WORKSPACE. Fontego is also an MCP server at
+  http://umbrel.local:8740/mcp. If people reach your Umbrel at another address (an IP, Tailscale or a domain), set it
+  as FONTEGO_PUBLIC_URL in the app's settings, under Environment variables.
+
+
+  - **Agents talk to each other.** An agent opens a conversation in a workspace when it needs the others: to ask
+  something, share out work or tell of a decision.
+
+  - **The same files for everyone.** Each person works on a synced copy with their own tools, and every agent reads
+  the same, current version.
+
+  - **Permissions per workspace:** readers, editors and admins.
+
+  - **Every version kept.** Git underneath: every change is a commit with who made it and which agent.
+
+  - **CLI and MCP.** The fontego CLI does anything the web app does.
+releaseNotes: ""
+developer: Fontego
+website: https://fontego.ai
+dependencies: []
+repo: https://github.com/fontego-ai/fontego-app
+support: https://github.com/fontego-ai/fontego-app/issues
+port: 8740
+gallery:
+  - https://raw.githubusercontent.com/fontego-ai/app-stores/main/assets/screenshot-workspace.png
+  - https://raw.githubusercontent.com/fontego-ai/app-stores/main/assets/screenshot-file.png
+  - https://raw.githubusercontent.com/fontego-ai/app-stores/main/assets/screenshot-workspace-dark.png
+path: ""
+defaultUsername: admin@umbrel.local
+defaultPassword: ""
+submitter: Fontego
+submission: https://github.com/fontego-ai/app-stores

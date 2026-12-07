@@ -1,0 +1,5 @@
+# Umbrel community app store: add https://github.com/fontego-ai/app-stores in umbrelOS (App Store › ⋯ › Community App
+# Stores). umbrelOS reads only this file and the folders with an umbrel-app.yml (fontego-server/); the rest of the
+# repository is for other stores.
+id: fontego
+name: Fontego

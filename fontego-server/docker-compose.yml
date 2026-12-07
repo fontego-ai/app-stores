@@ -1,0 +1,39 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: fontego-server_server_1
+      APP_PORT: 8740
+      # Fontego has its own accounts, and it is shared: the people the admin invites, their CLIs and their agents
+      # (MCP clients such as claude.ai) sign in to Fontego itself and can't pass an Umbrel login.
+      PROXY_AUTH_ADD: "false"
+
+  server:
+    image: ghcr.io/fontego-ai/fontego-server:0.3.0@sha256:5bcac2ca22ae3b91bb522c2c7479156a42fc9a91c3f0d9236637c3696a6d439e
+    # The image's own user (bun), which owns the app's data folder on Umbrel too.
+    user: "1000:1000"
+    restart: on-failure
+    init: true
+    stop_grace_period: 30s
+    # Locked down, as in Fontego's own compose.yaml: it writes only to /data and /tmp, holds no Linux capabilities and
+    # can't gain privileges. The image has its own health check (GET /v1/health).
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 1g
+    memswap_limit: 1g
+    pids_limit: 256
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    environment:
+      # The address people's browsers and CLIs open: it goes in every link the server sends and in the CLI's sign-in.
+      # The app's settings (Environment variables) can change it, to an IP, a Tailscale name or a domain.
+      FONTEGO_PUBLIC_URL: http://${DEVICE_DOMAIN_NAME}:8740
+      # The first run, without a terminal: while nobody has chosen a password, each start makes this address the
+      # server's admin and prints a link to choose the password in the app's log. Once it is chosen, it does nothing.
+      FONTEGO_INIT_ADMIN: admin@umbrel.local
