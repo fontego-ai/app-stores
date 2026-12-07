@@ -18,6 +18,7 @@ is at [docs.fontego.ai](https://docs.fontego.ai/self-hosting/one-click/).
 | [Easypanel](https://github.com/easypanel-io/templates/pull/1755) | its own copy | `upstream/easypanel/` |
 | [Cosmos](https://github.com/azukaar/cosmos-servapps-official/pull/354) | its own copy | `upstream/cosmos/` |
 | [CasaOS and ZimaOS](https://github.com/IceWhaleTech/CasaOS-AppStore/pull/1207) | its own copy | `upstream/casaos/` |
+| [Dokploy](https://github.com/Dokploy/templates/pull/1485) | its own copy | `upstream/dokploy/` |
 
 Every template does the same: it runs the published image, pinned to one version, keeps `/data` on the store's
 storage, asks for the address people will use (`FONTEGO_PUBLIC_URL`, unless the store knows it) and for the admin's
@@ -64,7 +65,7 @@ reports the data folder there.
 
 ## Stores with their own copy
 
-TrueNAS, Easypanel, Cosmos and CasaOS keep the template in their own repository, where it arrived by pull request. `upstream/`
+TrueNAS, Easypanel, Cosmos, CasaOS and Dokploy keep the template in their own repository, where it arrived by pull request. `upstream/`
 holds a copy of what each one has, at the same path, so the checks and the version updates cover it too:
 
 | Store | Copy | Goes to |
@@ -73,6 +74,7 @@ holds a copy of what each one has, at the same path, so the checks and the versi
 | Easypanel | `upstream/easypanel/templates/fontego/` | [easypanel-io/templates](https://github.com/easypanel-io/templates), same path: `meta.yaml` |
 | Cosmos | `upstream/cosmos/servapps/Fontego/` | [azukaar/cosmos-servapps-official](https://github.com/azukaar/cosmos-servapps-official), same path: `cosmos-compose.json` |
 | CasaOS and ZimaOS | `upstream/casaos/Apps/Fontego/` | [IceWhaleTech/CasaOS-AppStore](https://github.com/IceWhaleTech/CasaOS-AppStore), same path: `docker-compose.yml` |
+| Dokploy | `upstream/dokploy/blueprints/fontego/` | [Dokploy/templates](https://github.com/Dokploy/templates), same path: `docker-compose.yml` and `meta.json` |
 
 ## A new version of the server
 

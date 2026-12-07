@@ -145,6 +145,14 @@ def casaos_compose(t, v, d):
     return sub(t, r"^(  release_notes:\n    en_US: ).*$", rf"\g<1>{notes}", "casaos", "release_notes")
 
 
+def dokploy_compose(t, v, d):
+    return sub(t, rf"^(\s*image: {IMAGE}:){TAG}$", rf"\g<1>{v}", "dokploy", "image")
+
+
+def dokploy_meta(t, v, d):
+    return sub(t, rf'^(\s*"version": "){TAG}(",?)$', rf"\g<1>{v}\g<2>", "dokploy", '"version"')
+
+
 RULES = [
     ("unraid/fontego-server.xml", unraid),
     ("portainer/compose.yaml", portainer),
@@ -157,6 +165,8 @@ RULES = [
     ("upstream/easypanel/templates/fontego/meta.yaml", easypanel_meta),
     ("upstream/cosmos/servapps/Fontego/cosmos-compose.json", cosmos_compose),
     ("upstream/casaos/Apps/Fontego/docker-compose.yml", casaos_compose),
+    ("upstream/dokploy/blueprints/fontego/docker-compose.yml", dokploy_compose),
+    ("upstream/dokploy/blueprints/fontego/meta.json", dokploy_meta),
 ]
 
 
