@@ -46,14 +46,15 @@ jobs:
     name: install, end to end
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # What the Portainer form fills in (every compose command reads it, logs included)
+    env:
+      FONTEGO_PUBLIC_URL: http://127.0.0.1:8740
+      FONTEGO_INIT_ADMIN: admin@example.org
+      FONTEGO_INIT_WORKSPACE: notes
+      FONTEGO_INIT_WORKSPACE_TEMPLATE: demo
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Start the Portainer stack, as Portainer does
-        env:
-          FONTEGO_PUBLIC_URL: http://127.0.0.1:8740
-          FONTEGO_INIT_ADMIN: admin@example.org
-          FONTEGO_INIT_WORKSPACE: notes
-          FONTEGO_INIT_WORKSPACE_TEMPLATE: demo
         run: docker compose -f portainer/compose.yaml -p fontego up -d --wait
       - name: Install the CLI
         run: curl -fsSL https://fontego.ai/install.sh | sh
