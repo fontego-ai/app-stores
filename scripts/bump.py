@@ -136,6 +136,15 @@ def cosmos_compose(t, v, d):
     return sub(t, rf'^(\s*"image": "{IMAGE}:){TAG}(",?)$', rf"\g<1>{v}\g<2>", "cosmos", '"image"')
 
 
+def casaos_compose(t, v, d):
+    # The store's build adds the digest; version, update_at and release_notes are the app's own fields
+    t = sub(t, rf"^(\s*image: {IMAGE}:){TAG}$", rf"\g<1>{v}", "casaos", "image")
+    t = sub(t, rf'^(  version: "){TAG}(")$', rf"\g<1>{v}\g<2>", "casaos", "x-casaos.version")
+    t = sub(t, r'^(  update_at: ")[\d-]+(")$', rf"\g<1>{datetime.date.today().isoformat()}\g<2>", "casaos", "update_at")
+    notes = f"Fontego {v}: https://github.com/fontego-ai/fontego-app/releases/tag/v{v}"
+    return sub(t, r"^(  release_notes:\n    en_US: ).*$", rf"\g<1>{notes}", "casaos", "release_notes")
+
+
 RULES = [
     ("unraid/fontego-server.xml", unraid),
     ("portainer/compose.yaml", portainer),
@@ -147,6 +156,7 @@ RULES = [
     ("upstream/truenas/ix-dev/community/fontego/app.yaml", truenas_app),
     ("upstream/easypanel/templates/fontego/meta.yaml", easypanel_meta),
     ("upstream/cosmos/servapps/Fontego/cosmos-compose.json", cosmos_compose),
+    ("upstream/casaos/Apps/Fontego/docker-compose.yml", casaos_compose),
 ]
 
 
