@@ -14,7 +14,7 @@ is at [docs.fontego.ai](https://docs.fontego.ai/self-hosting/one-click/).
 | [Portainer](#portainer) (App Templates) | reads this repository | `portainer/` |
 | [Umbrel](#umbrel) (community app store) | reads this repository | `umbrel-app-store.yml`, `fontego-server/` |
 | [Runtipi](#runtipi) | reads this repository | `apps/fontego/` |
-| [TrueNAS](https://github.com/truenas/apps/pull/6839) (community train) | its own copy | `upstream/truenas/` |
+| [TrueNAS](https://github.com/truenas/apps/tree/master/ix-dev/community/fontego) (community train) | its own copy | `upstream/truenas/` |
 | [Easypanel](https://github.com/easypanel-io/templates/pull/1755) | its own copy | `upstream/easypanel/` |
 | [Cosmos](https://github.com/azukaar/cosmos-servapps-official/pull/354) | its own copy | `upstream/cosmos/` |
 | [CasaOS and ZimaOS](https://github.com/IceWhaleTech/CasaOS-AppStore/pull/1207) | its own copy | `upstream/casaos/` |
