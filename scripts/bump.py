@@ -142,7 +142,8 @@ def casaos_compose(t, v, d):
     t = sub(t, rf'^(  version: "){TAG}(")$', rf"\g<1>{v}\g<2>", "casaos", "x-casaos.version")
     t = sub(t, r'^(  update_at: ")[\d-]+(")$', rf"\g<1>{datetime.date.today().isoformat()}\g<2>", "casaos", "update_at")
     notes = f"Fontego {v}: https://github.com/fontego-ai/fontego-app/releases/tag/v{v}"
-    return sub(t, r"^(  release_notes:\n    en_US: ).*$", rf"\g<1>{notes}", "casaos", "release_notes")
+    # Quoted, as umbrel's: "Fontego 0.4.0: https://…" unquoted is a mapping inside a mapping, which YAML refuses
+    return sub(t, r"^(  release_notes:\n    en_US: ).*$", lambda m: m.group(1) + json.dumps(notes), "casaos", "release_notes")
 
 
 def dokploy_compose(t, v, d):
