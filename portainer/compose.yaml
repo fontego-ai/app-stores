@@ -4,7 +4,7 @@
 # Portainer change them later (the FONTEGO_SMTP_* ones too, for mail).
 services:
   server:
-    image: ghcr.io/fontego-ai/fontego-server:0.3.0
+    image: ghcr.io/fontego-ai/fontego-server:0.4.0
     restart: unless-stopped
     # Locked down: it writes only to /data and /tmp, holds no Linux capabilities, can't gain privileges, and has a
     # ceiling of memory, CPU and processes. Raise FONTEGO_MEMORY and FONTEGO_CPUS for big workspaces.

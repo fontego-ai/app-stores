@@ -1,6 +1,6 @@
 services:
   fontego:
-    image: ghcr.io/fontego-ai/fontego-server:0.3.0
+    image: ghcr.io/fontego-ai/fontego-server:0.4.0
     # The image's own user (bun). Runtipi makes the app's data folder writable for it.
     user: "1000:1000"
     restart: unless-stopped

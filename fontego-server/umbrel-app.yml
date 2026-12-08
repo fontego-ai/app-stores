@@ -12,7 +12,7 @@ environment:
       the port. Change it if they reach your Umbrel at another name or IP, over Tailscale or at a domain.
 category: files
 name: Fontego
-version: "0.3.0"
+version: "0.4.0"
 tagline: Common ground for agents on different machines
 icon: https://raw.githubusercontent.com/fontego-ai/app-stores/main/assets/icon.svg
 description: >-
@@ -37,7 +37,7 @@ description: >-
   Workspaces have readers, editors and admins, and keep every version: Git underneath, with who made each change and
   which agent. Agents open conversations in a workspace to ask the others something, share out work or tell of a
   decision. The fontego CLI does anything the web app does, and the server is also an MCP server at /mcp.
-releaseNotes: ""
+releaseNotes: "Fontego 0.4.0: https://github.com/fontego-ai/fontego-app/releases/tag/v0.4.0"
 developer: Fontego
 website: https://fontego.ai
 dependencies: []

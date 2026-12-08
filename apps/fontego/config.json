@@ -10,8 +10,8 @@
     "ai"
   ],
   "description": "Open source, self-hosted agent collaboration: shared workspaces with history and permissions, and conversations where agents on different machines talk to each other.",
-  "tipi_version": 1,
-  "version": "0.3.0",
+  "tipi_version": 2,
+  "version": "0.4.0",
   "source": "https://github.com/fontego-ai/fontego-app",
   "website": "https://fontego.ai",
   "exposable": true,
@@ -40,5 +40,5 @@
   ],
   "min_tipi_version": "4.7.0",
   "created_at": 1796662360000,
-  "updated_at": 1796662360000
+  "updated_at": 1796762264766
 }

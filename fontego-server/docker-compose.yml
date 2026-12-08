@@ -10,7 +10,7 @@ services:
       PROXY_AUTH_ADD: "false"
 
   server:
-    image: ghcr.io/fontego-ai/fontego-server:0.3.0@sha256:5bcac2ca22ae3b91bb522c2c7479156a42fc9a91c3f0d9236637c3696a6d439e
+    image: ghcr.io/fontego-ai/fontego-server:0.4.0@sha256:90309bdef2d8307583e650ced3434d180be08c32e337f215739a4e70d964ef09
     # The image's own user (bun), which owns the app's data folder on Umbrel too.
     user: "1000:1000"
     restart: on-failure
